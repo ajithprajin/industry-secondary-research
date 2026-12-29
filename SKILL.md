@@ -47,13 +47,14 @@ Do this in the main thread, without subagents. The aim is a list of candidates, 
 - **Industry:** two or three searches, split by theme: regulation and policy (including policy that drives demand), deals and funding, and new entrants or shutdowns.
 - **Newly added companies:** research any in `needs_baseline` as in the baseline edition.
 - **Follow-ups:** `next_expected` entries whose `check_from` has passed, and `open_questions` that are due.
-- If `slow_signals_checked` is over a month old, check app ratings and hiring too.
+- **New results since the last edition:** if a listed company has reported, its full earnings-call transcript is required reading in Pass 2.
+- **Monthly:** if `slow_signals_checked` is over a month old, read recent app reviews for complaints and workarounds, and check ratings and hiring. Weekly review changes are mostly noise.
 
 Drop anything already in `seen` unless it has moved on since, anything dated outside the window, and anything below the bar. **The bar:** would it change what a product manager in this industry believes, builds or worries about? Funding, results, pricing, launches, shutdowns, leadership, regulation and deals usually pass. Awards, partnerships without substance and opinion pieces usually don't.
 
 Something from before the window that you've only just found can still go in, labelled "Missed earlier" with its real date.
 
-**If nothing passes, skip to Pass 5** with the quiet edition. No subagents, and no separate verification; just open the source of anything the edition states as fact.
+**If nothing passes, no company has newly reported and the monthly check isn't due, skip to Pass 5** with the quiet edition. No subagents, and no separate verification; just open the source of anything the edition states as fact.
 
 ### Pass 2: Go deep on what passed
 
@@ -63,10 +64,14 @@ Open the original source for each candidate: the filing, transcript, company pos
 |---|---|
 | Up to about 6 candidates that passed the bar | Main thread |
 | More than that | One subagent per 3–4 companies, launched together. Industry news stays in the main thread |
-| A full transcript or long filing | The subagent handling that company, or a subagent of its own if the main thread is doing the rest |
+| Earnings-call transcripts | One subagent for all of them, separate from the news research, with about 15 searches and page loads per company. Reads each in full, including the Q&A, and saves it in `sources/` |
+| A long filing | The subagent handling that company, or one of its own if the main thread is doing the rest |
+| App reviews | Main thread, in the browser, while subagents work |
 | Browser work | Main thread only; one browser, one driver |
 
-Never more than 3 research subagents at once, and give each a budget of about 15 searches and page loads. Beyond that they mostly confirm what they already have.
+Never more than 3 research subagents at once, and give each a budget of about 15 searches and page loads (transcripts have their own, above). Beyond that they mostly confirm what they already have.
+
+**A summary of a call is not the call.** Results articles, presentations and third-party or AI-written recaps don't replace the transcript: they drop what analysts pressed on and what management avoided. If a report comes back built on summaries, send it back for the transcript. Only when none is published does the summary stand, labelled, with the gap under **Not checked**.
 
 Tell each one: its companies, the window, today's date, what you already know so it doesn't search again, and the relevant part of `sources.md`. It should search rather than rely on memory, write nothing except transcripts or filings into `sources/`, and return findings, not prose: *claim, figure, period, event date, source URL, and whether it opened the source or only saw a search snippet*.
 
@@ -101,8 +106,9 @@ The first edition shows where each company stands, so that later ones have somet
 
 It costs several times more than a normal edition, so keep it in proportion:
 - Reuse what company research during setup already found. Skip Pass 1's searches for anything it covered.
-- For listed companies, use the results release and presentation, and read only the latest call.
-- Record app ratings and open roles in `state.json` as starting points. Mention them in the digest only if they say something surprising.
+- For listed companies, read the full transcript of the latest call only, plus the results release.
+- For companies with an app, read recent reviews and include **What users are saying** with its workarounds. For business products, look for first-hand merchant, buyer or developer feedback instead.
+- Record ratings, review shares and open roles in `state.json` as starting points.
 
 ## When something is missing
 
@@ -110,7 +116,7 @@ Carry on with less, and say so under **Not checked**. Never let a gap read as "n
 
 | Missing | Do this |
 |---|---|
-| Browser | Use search and page fetching; skip review reading |
+| Browser | Use search and page fetching. Look for first-hand complaints on forums and complaint sites, and say under **Not checked** that app reviews weren't read. Leave `slow_signals_checked` as it is, so the next run tries again |
 | Page fetching | Work from search results. Put one line under the title saying no page could be opened, link the pages the results came from, and mark (unverified) any claim, with or without a number, that fewer than two independent outlets report. Lead with the best-supported item |
 | All web access | Don't write an edition or move `last_run`. Say the run couldn't happen |
 | Subagents | Do the passes in order in the main thread |

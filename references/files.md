@@ -62,7 +62,8 @@ Update it at the end of every edition.
     }
   },
   "ratings": [
-    { "date": "2026-01-05", "company": "Example Charge", "store": "App Store DE", "rating": 4.1, "count": 1820 }
+    { "date": "2026-01-05", "company": "Example Charge", "store": "Google Play DE", "rating": 4.1, "count": 1820,
+      "reviews_read": 350, "low_share": 0.62, "themes": { "support": 0.31, "crashes": 0.19 }, "workarounds": ["Pays in cash when the app hangs"] }
   ],
   "next_expected": [
     { "check_from": "2026-02-12", "when": "12 Feb 2026", "company": "Example Charge", "event": "Q4 results", "confirmed": true, "url": "https://…" }
@@ -77,6 +78,7 @@ Update it at the end of every edition.
 - Use `"company": "Industry"` for anything that isn't about one company.
 - `seen` holds every item published (`used: true`) and every item considered and dropped (`used: false`), so nothing is researched twice. Match on the event, not the URL; one story has many links. Prune entries older than 12 months.
 - `figures` holds the latest value of each number worth comparing. Move a figure only when a newer period is reported.
+- `ratings`: `reviews_read` onwards only when written reviews were read. `low_share` is the 1–2★ share of those in the window; each theme is a share of the 1–2★ ones. Don't store reviewers' names or raw review text.
 - `next_expected`: `when` is what you'd tell the reader and can be vague ("early January"). `check_from` is the first day worth looking. `confirmed` is true only when the date has been announced.
 - `open_questions`: things to check next time, each as `{ "question", "added", "tries" }`. Only list what could change a future edition. Clear an entry once answered, or after three tries.
 - `needs_baseline`: companies added since the last edition. Clear each one once it has been introduced.

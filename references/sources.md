@@ -21,7 +21,10 @@ What to find: the latest results, the earnings call, and material announcements.
 | Canada | SEDAR+ |
 | Elsewhere | Search "<exchange> company announcements" |
 
-3. Third-party transcripts are fine when there's no official one. Label them.
+3. For Indian companies, the company's page on screener.in links straight to the filed transcript PDFs, and those BSE links often open even when the BSE site doesn't.
+4. A full third-party transcript is fine when there's no official one. Label it. A summary or recap isn't a transcript.
+
+Read the whole call, including every analyst question, and give page numbers for what you use. Search the text for the company's known trouble spots too: silence on one is worth reporting.
 
 From a call, pull: the numbers, what they're betting on, where money is going, what worked, what didn't, what analysts pressed on, what management wouldn't answer, and what changed from the previous call.
 
@@ -55,7 +58,11 @@ Only for companies with a consumer app.
   - After that: `python3 scripts/app_store_ratings.py --country de --id 123456789`
   - The command may be `python` or `py` on Windows.
 - **Google Play:** open `https://play.google.com/store/apps/details?id=<package>&gl=<COUNTRY>&hl=en` and read the rating and count.
-- With a browser, read the newest 50 or so reviews. Look for complaints that repeat, and for workarounds: things users do that the product wasn't designed for. Check the dates, because the sort order can fail silently.
+- **Written reviews**, with a browser: `scripts/play_store_reviews.js` collects up to 400 from a Google Play page and lays them out as text. Read them, don't just count keywords. Google Play decides which reviews it shows and the Newest sort can fail silently, so keep only those dated inside the window.
+  - **Complaints:** what share of the 1–2★ reviews raise each theme. Count with exact words, then read the matches, because loose patterns overcount ("xtra" also matches "extra").
+  - **Workarounds:** things people do that the product wasn't designed for, such as paying in cash as a fallback, using a second app, taking screenshots as proof, or switching off a setting. These matter most to a product manager. Report even single cases, with the count, and say what gap each one points at.
+  - **Surprises:** a cluster of reviews about something the news didn't mention. Check it against credible reporting before writing it up, and give the company's side of any allegation.
+- **Business products** have few useful store reviews. Try the merchant or partner app, GitHub issues and pull requests that integrate the product, developer forums, Trustpilot and complaint sites. People building around a product show up there.
 - Report a rating only when it moved by 0.1 or more, or when recent reviews tell a different story from the headline score. People who write reviews skew negative; say so.
 
 ## Dates and traps

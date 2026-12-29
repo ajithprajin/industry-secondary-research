@@ -1,6 +1,6 @@
 # Digest format
 
-Aim for a two- to three-minute read: about 400–600 words, or about 900 for a baseline (links not counted). Rank by importance, not by company.
+Aim for a two- to three-minute read: about 400–600 words, or up to about 1,800 for a baseline with calls and reviews (links not counted). Rank by importance, not by company.
 
 ## Regular edition
 
@@ -17,6 +17,12 @@ Covers <last run> to <today> · <n> companies tracked · Edition <n>
 ## Numbers that moved
 | Company | Metric | Before | Now | Source |
 
+## What the earnings calls add
+- <Only when a tracked company has just reported.>
+
+## What users are saying
+- <Only when reviews were read, about once a month.>
+
 ## If it comes up
 - <A line they could say in a meeting, and the evidence behind it.>
 
@@ -32,6 +38,8 @@ No material change: <companies you got usable, current results for>.
 - **What changed:** 3–7 items. Two strong items beat seven thin ones.
 - **Numbers that moved:** a table of figures with an earlier value in `state.json`, or a prior-period value given by the same source. Compare like-for-like periods only, never a full year with a quarter. Don't repeat numbers already in What changed. Leave the section out if there's nothing to add.
 - **New to this tracker:** only when `needs_baseline` has names. One row per company, in the baseline table's format, placed after What changed.
+- **What the earnings calls add:** 3–6 bullets the headlines missed, each with a page number and a link to the transcript. Include one on what management avoided answering.
+- **What users are saying:** how many reviews, from which dates, and that reviewers skew negative. In a baseline, a table with columns App | Store rating | 1–2★ share of recent written reviews | What the low reviews are about. After that, report only what changed since the last check. Always include **Workarounds**: a table with columns What people do | Where, with the count | What it suggests.
 - **If it comes up:** 2–3 lines. This is interpretation, so start each with **Read:**. It should be a view someone could disagree with.
 - **Next to watch:** a known item whose date is close belongs here, not in What changed.
 - **Not checked:** always present, one line per gap. Write "Nothing skipped" when that's true.
@@ -41,6 +49,7 @@ No material change: <companies you got usable, current results for>.
 Same title and bottom line, with "Baseline edition" in place of the edition number. Replace **What changed** and **Numbers that moved** with:
 
 - **Where each company stands:** one line explaining units and fiscal periods if needed, then a table with columns Company | Status | Latest hard number (with its period) | Current bet | Biggest worry. Link the source in the cell. "Not disclosed" is a valid entry.
+- **What the earnings calls add** and **What users are saying**, both in full.
 - **What's moving the industry:** 3–5 items in the What changed format, from about the last three months. Label anything older with its date.
 
 ## Quiet edition

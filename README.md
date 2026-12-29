@@ -5,7 +5,8 @@ A Claude skill that keeps you current on any industry. You choose the industry a
 ## What it does
 
 - **Asks once.** Industry and region first, then a researched pick-list of companies, then how often to run and where the digest should go. Your answers are saved, so scheduled runs ask nothing.
-- **Uses the right sources for each company.** Earnings calls and filings for listed ones; funding, launches, hiring, app ratings and credible press for private ones.
+- **Uses the right sources for each company.** Full earnings-call transcripts and filings for listed ones; funding, launches, hiring and credible press for private ones.
+- **Listens to users.** The first edition, and then about once a month, reads recent app reviews for repeated complaints and the workarounds people invent. This needs a browser Claude can use.
 - **Leads with what changed** and why it matters. Quiet weeks get a few lines.
 - **Checks itself.** A separate pass reopens the sources behind the headline claims, and every edition lists what couldn't be checked.
 - **Runs anywhere.** No packages and no platform-specific steps. If a browser, connector or local disk is missing, it does what it can and says what it skipped.
@@ -40,3 +41,4 @@ Each industry gets its own folder, by default `Industry Digests/<industry>/` in 
 | `references/delivery.md` | Files, documents, email and chat |
 | `references/files.md` | Saved data formats |
 | `scripts/app_store_ratings.py` | App Store ratings (optional, needs Python 3) |
+| `scripts/play_store_reviews.js` | Collects recent Google Play reviews (optional, needs a browser) |
